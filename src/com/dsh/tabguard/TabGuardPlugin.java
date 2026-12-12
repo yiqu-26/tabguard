@@ -49,6 +49,7 @@ public class TabGuardPlugin extends JavaPlugin implements Listener {
     private final Map<UUID, String> lastText = new ConcurrentHashMap<UUID, String>();
     private final Set<String> onlineNames = ConcurrentHashMap.newKeySet();
     private boolean keepPlayerNames = true;
+    private boolean debug = true;
     private String bypassPermission = "tabguard.bypass";
 
     @Override
@@ -98,6 +99,7 @@ public class TabGuardPlugin extends JavaPlugin implements Listener {
             }
         }
         keepPlayerNames = yaml.getBoolean("keep-player-names", true);
+        debug = yaml.getBoolean("debug", true);
         bypassPermission = yaml.getString("bypass-permission", "tabguard.bypass");
     }
 
@@ -137,11 +139,21 @@ public class TabGuardPlugin extends JavaPlugin implements Listener {
     private void install(Player p) {
         try {
             ChannelPipeline pipeline = channel(p).pipeline();
+            // inbound 解码后才是 Packet：挂在 decoder 之后
             if (pipeline.get("tabguard_in") == null) {
-                pipeline.addFirst("tabguard_in", new Inbound(this, p));
+                if (pipeline.get("decoder") != null) {
+                    pipeline.addAfter("decoder", "tabguard_in", new Inbound(this, p));
+                } else {
+                    pipeline.addFirst("tabguard_in", new Inbound(this, p));
+                }
             }
+            // outbound：要赶在 encoder 把 Packet 编码成字节之前，所以挂在 encoder 之后
             if (pipeline.get("tabguard_out") == null) {
-                pipeline.addFirst("tabguard_out", new Outbound(this, p));
+                if (pipeline.get("encoder") != null) {
+                    pipeline.addAfter("encoder", "tabguard_out", new Outbound(this, p));
+                } else {
+                    pipeline.addFirst("tabguard_out", new Outbound(this, p));
+                }
             }
         } catch (Throwable ignored) {
         }
@@ -197,9 +209,14 @@ public class TabGuardPlugin extends JavaPlugin implements Listener {
                     }
                     String[] original = (String[]) COMPLETIONS.get(packet);
                     String text = plugin.lastText.get(player.getUniqueId());
-                    if (!player.hasPermission(plugin.getBypassPermission()) && !plugin.isWhitelisted(text)) {
+                    boolean whitelisted = plugin.isWhitelisted(text);
+                    if (!player.hasPermission(plugin.getBypassPermission()) && !whitelisted) {
                         String[] filtered = plugin.filterCompletions(original);
                         COMPLETIONS.set(packet, filtered);
+                        if (plugin.debug) {
+                            plugin.getLogger().info("[debug] tab text=" + text + " orig=" + (original == null ? 0 : original.length)
+                                    + " kept=" + filtered.length);
+                        }
                     }
                 }
             } catch (Throwable ignored) {

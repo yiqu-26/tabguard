@@ -17,3 +17,6 @@ keep-player-names: true
 
 # 拥有该权限的玩家不受限制（默认 OP）
 bypass-permission: tabguard.bypass
+
+# 调试：在控制台打印每次 Tab 补全的原文/原始数量/保留数量
+debug: true
