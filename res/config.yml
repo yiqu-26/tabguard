@@ -1,4 +1,4 @@
-# TabGuard 配置
+﻿# TabGuard 配置
 
 # 放行补全的指令白名单（只写指令名，不带 /，不区分大小写）
 # 例如 pay 放行后，玩家打 /pay <Tab> 可以正常补全
@@ -19,4 +19,4 @@ keep-player-names: true
 bypass-permission: tabguard.bypass
 
 # 调试：在控制台打印每次 Tab 补全的原文/原始数量/保留数量
-debug: true
+debug: false

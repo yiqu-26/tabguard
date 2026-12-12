@@ -1,5 +1,7 @@
 # TabGuard - Minecraft 1.8.9 Tab 补全保护
 
+作者：yiqu
+
 防止玩家用 Tab 补全扒服务器装了什么插件、有哪些命令。
 
 ## 规则
@@ -39,6 +41,13 @@ bypass-permission: tabguard.bypass
 | `/tabguard reload` | 重载 config.yml |
 
 `add/remove` 会自动写回 config.yml。
+
+## 源码分享
+
+- GitHub 仓库：https://github.com/yiqu-26/tabguard
+- 别人可以直接打开仓库页面，点 `Code` → `Download ZIP` 下载全部源码
+- 会用 git 的人可以 `git clone https://github.com/yiqu-26/tabguard.git`
+- 编译：用 JDK 8，`javac -encoding UTF-8 -cp 服务端.jar -d out src/**/*.java`，再把 `plugin.yml`、`config.yml` 和 `out` 一起打成 jar
 
 ## 说明
 

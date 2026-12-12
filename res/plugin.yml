@@ -1,7 +1,7 @@
 name: TabGuard
 main: com.dsh.tabguard.TabGuardPlugin
 version: 1.0.0
-author: dsh
+author: yiqu
 description: 阻止玩家用 Tab 补全窥探服务器插件/指令，只保留玩家名补全+白名单指令
 commands:
   tabguard:
