@@ -1,0 +1,19 @@
+# TabGuard 配置
+
+# 放行补全的指令白名单（只写指令名，不带 /，不区分大小写）
+# 例如 pay 放行后，玩家打 /pay <Tab> 可以正常补全
+whitelist:
+  - pay
+  - msg
+  - tell
+  - tpa
+  - tpaccept
+  - tpahere
+
+# 非白名单指令：是否保留“在线玩家名字”的补全
+# true  = 例如 /msg <Tab>、/tp <Tab> 仍能补全玩家名，但插件指令名、参数选项全部清空
+# false = 非白名单指令完全不补全
+keep-player-names: true
+
+# 拥有该权限的玩家不受限制（默认 OP）
+bypass-permission: tabguard.bypass

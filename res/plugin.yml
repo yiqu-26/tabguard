@@ -1,0 +1,17 @@
+name: TabGuard
+main: com.dsh.tabguard.TabGuardPlugin
+version: 1.0.0
+author: dsh
+description: 阻止玩家用 Tab 补全窥探服务器插件/指令，只保留玩家名补全+白名单指令
+commands:
+  tabguard:
+    description: TabGuard 管理指令
+    usage: /tabguard help
+    aliases: [tg]
+permissions:
+  tabguard.admin:
+    description: 管理 TabGuard
+    default: op
+  tabguard.bypass:
+    description: 不受补全限制
+    default: op
